@@ -1,0 +1,47 @@
+$env:LLM_ENABLED="true"; node .\server.js
+sudo usermod -aG docker "$USER"
+$env:LLM_ENABLED="false"; node .\server.js
+LLM_ENABLED=false node server.js
+LLM_ENABLED=true node server.js
+code --extensionDevelopmentPath="$PWD" --new-window
+
+
+
+cd ~/Vatshal/backend
+
+MAIL_ENABLED=true \
+LLM_ENABLED=false \
+SENTINEL_LLM_CONCURRENCY=1 \
+node --env-file=.env server.js
+
+cd ~/Vatshal/backend
+LLM_ENABLED=true SENTINEL_LLM_CONCURRENCY=1 node --env-file=.env server.js
+
+PORT
+lINUX
+sudo ss -ltnp | grep ':3000'
+sudo lsof -nP -iTCP:3000 -sTCP:LISTEN
+Kill
+sudo fuser -k -TERM 3000/tcp
+sudo fuser -k -KILL 3000/tcp
+Verify
+sudo ss -ltnp | grep ':3000' || echo "Port 3000 is free"
+
+WINDOWS
+Get-NetTCPConnection -LocalPort 3000 -State Listen |
+    Select-Object LocalAddress, LocalPort, OwningProcess
+
+    IDENTIFY
+    Get-NetTCPConnection -LocalPort 3000 -State Listen |
+    ForEach-Object { Get-Process -Id $_.OwningProcess }
+    
+    kILL
+    Get-NetTCPConnection -LocalPort 3000 -State Listen |
+    ForEach-Object { Stop-Process -Id $_.OwningProcess }
+
+    FORCE KILL
+    Get-NetTCPConnection -LocalPort 3000 -State Listen |
+    ForEach-Object { Stop-Process -Id $_.OwningProcess -Force }
+
+    vERIFY
+    Get-NetTCPConnection -LocalPort 3000 -State Listen -ErrorAction SilentlyContinue

@@ -1,0 +1,86 @@
+rules:
+
+  - id: sentinel-javascript-sql-injection
+
+    languages:
+      - javascript
+      - typescript
+
+    severity: ERROR
+
+    message: >
+      SQL query call directly receives request-derived data; review exact data flow and use parameterized queries.
+
+    patterns:
+
+      - pattern: $DB.query($REQ.$FIELD, ...)
+
+    metadata:
+      category: security
+      cwe: CWE-89
+
+
+
+  - id: sentinel-javascript-command-injection
+
+    languages:
+      - javascript
+      - typescript
+
+    severity: ERROR
+
+    message: >
+      Request-derived data is passed directly as an argument to a shell execution call.
+
+    patterns:
+
+      - pattern-either:
+          - pattern: exec($REQ.$FIELD, ...)
+          - pattern: child_process.exec($REQ.$FIELD, ...)
+          - pattern: $CP.exec($REQ.$FIELD, ...)
+
+    metadata:
+      category: security
+      cwe: CWE-78
+
+
+  - id: sentinel-javascript-xss
+
+    languages:
+      - javascript
+      - typescript
+
+    severity: WARNING
+
+    message: >
+      Request-derived data is sent directly in an HTML response; verify output encoding and response context.
+
+    patterns:
+
+      - pattern-either:
+          - pattern: res.send($REQ.$FIELD)
+
+
+    metadata:
+      category: security
+      cwe: CWE-79
+
+
+  - id: sentinel-javascript-eval
+
+    languages:
+      - javascript
+      - typescript
+
+    severity: ERROR
+
+    message: >
+      Dynamic code execution through eval can lead to code execution.
+
+    pattern: |
+      eval($INPUT)
+
+
+    metadata:
+      category: security
+      cwe: CWE-95
